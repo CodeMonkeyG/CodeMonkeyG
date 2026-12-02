@@ -29,7 +29,7 @@
    Focused technical solutions for local operators: cleaner workflows, connected systems, better visibility, and dependable customer-facing experiences.
 
 2. **Experience That Transfers**
-   12+ years across SaaS engineering, integrations, and technical consulting with experience supporting organizations such as Hilton, SAP, Formula 1, BBC, KLM, Turner, and Scripps.
+   12+ years across SaaS engineering, integrations, and technical consulting with experience supporting multiple global hotel groups, SAP, Formula 1, BBC, KLM, Turner, and Scripps.
 
 3. **How Work Gets Done**
    Solo-led, hands-on delivery with strong attention to detail, direct communication, and a bias toward scalable decisions that stay practical for real-world budgets.

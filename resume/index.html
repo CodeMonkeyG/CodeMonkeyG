@@ -89,9 +89,39 @@
       .border-\[\#0099ff\]\/40, .border-\[\#ff9900\]\/40 {
         border-color: #9ca3af !important;
       }
-      article, section {
+      /* Keep individual job entries atomic, but let long sections flow across
+         pages so we don't strand half-empty pages (e.g. the strengths list). */
+      article {
         page-break-inside: avoid;
         break-inside: avoid;
+      }
+
+      /* Catch-all: flatten every dark surface (incl. opacity variants like
+         bg-neutral-900/70) so cards print as white with a light hairline rule
+         instead of heavy grey blocks. */
+      [class*="bg-neutral-7"],
+      [class*="bg-neutral-8"],
+      [class*="bg-neutral-9"],
+      [class*="bg-emerald-9"],
+      [class*="bg-[#181818]"],
+      [class*="bg-[#202022]"] {
+        background-color: #ffffff !important;
+        border-color: #d1d5db !important;
+        box-shadow: none !important;
+      }
+
+      /* Catch-all: force every muted/low-contrast text token to print dark. */
+      [class*="text-neutral-"],
+      [class*="text-emerald-"],
+      [class*="text-zinc-"],
+      [class*="text-gray-"] {
+        color: #1f2937 !important;
+      }
+
+      /* Keep borders uniformly light regardless of opacity suffix. */
+      [class*="border-neutral-"],
+      [class*="border-emerald-"] {
+        border-color: #d1d5db !important;
       }
     }
   </style>
@@ -339,7 +369,7 @@
             </li>
             <li class="flex items-start gap-2">
               <span class="text-[#0099ff] mt-1 shrink-0 text-xs select-none" aria-hidden="true">&#9679;</span>
-              <span>Helped establish the platform as a brand standard for Hilton, Starwood, and Taj by acting as the technical authority in executive sales cycles, translating operational needs into credible demonstrations and deployment plans.</span>
+              <span>Helped establish the platform as an approved brand standard across multiple global hotel groups, acting as the technical authority in executive sales cycles, translating operational needs into credible demonstrations and deployment plans.</span>
             </li>
             <li class="flex items-start gap-2">
               <span class="text-[#0099ff] mt-1 shrink-0 text-xs select-none" aria-hidden="true">&#9679;</span>
