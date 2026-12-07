@@ -71,7 +71,7 @@ const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
               title={post.data.title}
               description={post.data.description}
               pubDate={post.data.pubDate}
-              slug={post.slug}
+              slug={post.id}
               tags={post.data.tags}
             />
           ))}

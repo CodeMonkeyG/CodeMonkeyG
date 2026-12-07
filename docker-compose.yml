@@ -31,13 +31,19 @@ services:
     build:
       context: .
       dockerfile: docker/blog/Dockerfile
+    # Production: build once, publish to blog/_site/blog (served by nginx), then
+    # rebuild automatically whenever blog sources change. See docker/blog/build-watch.sh.
+    # For the old Astro dev server, remove this entrypoint and set NODE_ENV=development.
+    entrypoint: ["/bin/sh", "/opt/build-watch.sh"]
+    init: true
     volumes:
       - ./blog:/app
       - /app/node_modules
+      - ./docker/blog/build-watch.sh:/opt/build-watch.sh:ro
     ports:
-      - "4321:4321"
+      - "127.0.0.1:4321:4321"
     environment:
-      - NODE_ENV=development
+      - NODE_ENV=production
 
   mcp:
     build:
